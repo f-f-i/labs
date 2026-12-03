@@ -75,8 +75,12 @@ def main():
     val_loader = DataLoader(val_ds, batch_size=32, shuffle=False, num_workers=2)
     test_loader = DataLoader(TestDataset(TEST_DIR, test_tf), batch_size=32, shuffle=False, num_workers=2)
 
-    model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT) # загружаем готовые веса
-    model.fc = nn.Linear(model.fc.in_features, len(CLASSES)) # (512, 14)
+    model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT) 
+    
+    for param in model.parameters():
+        param.requires_grad = False
+        
+    model.fc = nn.Linear(model.fc.in_features, len(CLASSES)) 
     model = model.to(device)
 
     criterion = nn.CrossEntropyLoss()
