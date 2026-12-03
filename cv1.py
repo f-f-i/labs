@@ -13,10 +13,10 @@ from tqdm import tqdm
 
 # КОНСТАНТЫ И КЛАССЫ
 SEED = 42
-TRAIN_DIR = r"C:\Users\teten\OneDrive\Рабочий стол\cv\first_task\train"
-TEST_DIR  = r"C:\Users\teten\OneDrive\Рабочий стол\cv\first_task\test"
-TRAIN_CSV = r"C:\Users\teten\OneDrive\Рабочий стол\cv\first_task\train.csv"
-TEMPLATE_CSV = r"C:\Users\teten\OneDrive\Рабочий стол\cv\first_task\_yandex_submit_cv1.csv"
+TRAIN_DIR = r"train"
+TEST_DIR  = r"test"
+TRAIN_CSV = r"train.csv"
+TEMPLATE_CSV = r"_yandex_submit_cv1.csv"
 
 CLASSES = ["airplane", "automobile", "bird", "cat", "deer"]
 CLASS_TO_IDX = {c: i for i, c in enumerate(CLASSES)}
